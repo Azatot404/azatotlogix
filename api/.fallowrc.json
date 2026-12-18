@@ -1,0 +1,21 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  "entry": [
+    "migrations/*.js",
+    "scripts/*.js",
+    "tests/*.test.js"
+  ],
+  "ignoreDependencies": [
+    "db-migrate",
+    "db-migrate-mysql"
+  ],
+  "rules": {
+    "unused-exports": "warn",
+    "unused-dependencies": "warn",
+    "unused-dev-dependencies": "warn",
+    "complexity-cyclomatic": "warn",
+    "complexity-cognitive": "warn",
+    "complexity-crap": "warn",
+    "complexity-file-lines": "warn"
+  }
+}

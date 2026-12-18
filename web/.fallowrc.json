@@ -1,0 +1,30 @@
+{
+  "$schema": "./node_modules/fallow/schema.json",
+  "entry": [
+    "app/**/error.{ts,tsx}",
+    "app/**/loading.{ts,tsx}",
+    "app/**/not-found.{ts,tsx}",
+    "next.config.ts",
+    "eslint.config.mjs",
+    "tests/*.test.ts"
+  ],
+  "ignorePatterns": [
+    ".next/**",
+    ".test-dist/**",
+    "app/globals.css"
+  ],
+  "ignoreDependencies": [
+    "@tailwindcss/turbopack",
+    "tailwindcss"
+  ],
+  "rules": {
+    "unused-files": "warn",
+    "unused-exports": "warn",
+    "unused-types": "warn",
+    "unused-dev-dependencies": "warn",
+    "complexity-cyclomatic": "warn",
+    "complexity-cognitive": "warn",
+    "complexity-crap": "warn",
+    "complexity-file-lines": "warn"
+  }
+}
