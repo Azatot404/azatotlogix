@@ -11,6 +11,7 @@ const {
 const db = require("./config/db");
 const { buildErrorResponse } = require("./utils/dbErrorHandler");
 const { ensureAdminFromEnv } = require("./services/seedAdminService");
+const healthRouter = require("./routes/health_routes");
 const authRouter = require("./routes/auth_routes");
 const userRouter = require("./routes/user_routes");
 const dictionaryRouter = require("./routes/dictionary/dictionary_router");
@@ -34,16 +35,28 @@ function resolveCorsOrigin() {
 if (process.env.NODE_ENV === "production") {
   const accessSecret = String(process.env.JWT_ACCESS_SECRET || "").trim();
   const refreshSecret = String(process.env.JWT_REFRESH_SECRET || "").trim();
-  if (
+  const allowDefaultSecrets = process.env.ALLOW_DEFAULT_JWT_SECRETS === "true";
+  const isDevDefault =
     !accessSecret ||
     accessSecret === "dev_access_secret_change_me" ||
     !refreshSecret ||
-    refreshSecret === "dev_refresh_secret_change_me"
-  ) {
+    refreshSecret === "dev_refresh_secret_change_me";
+  const isPlaceholderOrWeak =
+    accessSecret.startsWith("change_me_") ||
+    refreshSecret.startsWith("change_me_") ||
+    accessSecret.length < 32 ||
+    refreshSecret.length < 32;
+
+  if (isDevDefault || (isPlaceholderOrWeak && !allowDefaultSecrets)) {
     console.error(
-      "FATAL: JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must be set to strong secrets in production.",
+      "FATAL: JWT_ACCESS_SECRET and JWT_REFRESH_SECRET must be set to strong secrets (>= 32 chars, non-placeholder) in production.",
     );
     process.exit(1);
+  }
+  if (isPlaceholderOrWeak && allowDefaultSecrets) {
+    console.warn(
+      "⚠️  WARNING: Using default/placeholder JWT secrets because ALLOW_DEFAULT_JWT_SECRETS=true. Do NOT use this in real production.",
+    );
   }
 }
 
@@ -59,6 +72,7 @@ app.use(morgan("dev"));
 
 const PORT = process.env.PORT || 5000;
 
+app.use("/api/health", healthRouter);
 app.use("/api/auth", authRouter);
 app.use("/api/users", requireAuth, userRouter);
 app.use("/api/dictionary", requireAuth, dictionaryRouter);
@@ -95,4 +109,5 @@ db.query("SELECT 1")
   })
   .catch((err) => {
     console.error("Failed to connect to the database:", err.message);
+    process.exit(1);
   });

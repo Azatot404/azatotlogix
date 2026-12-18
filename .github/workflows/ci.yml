@@ -39,3 +39,26 @@ jobs:
       - run: npm run build
         env:
           NEXT_PUBLIC_API_URL: http://localhost:5001/api
+
+  docker-compose-smoke:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Start stack with Docker Compose
+        run: |
+          cp .env.example .env
+          docker compose up --build -d
+      - name: Verify API healthcheck and Web UI
+        run: |
+          curl -fsS http://localhost:5001/api/health
+          for i in $(seq 1 30); do
+            if curl -fsSI http://localhost:3000/ >/dev/null; then
+              exit 0
+            fi
+            sleep 2
+          done
+          docker compose logs
+          exit 1
+      - name: Tear down stack
+        if: always()
+        run: docker compose down -v

@@ -24,6 +24,7 @@ import { RouteAndCargoSection } from "./waybill-form/RouteAndCargoSection";
 import { DepartureTelemetrySection } from "./waybill-form/DepartureTelemetrySection";
 import { HelpHint } from "./HelpHint";
 import { CopyableErrorAlert } from "./CopyableErrorAlert";
+import { shouldIgnoreDialogEscapeClose } from "./waybillUtils";
 import {
   filterOtherEditors,
   formatEditorsLabel,
@@ -111,10 +112,18 @@ export function WaybillFormDialog(props: WaybillFormDialogProps) {
           ? `Новый путевой лист № ${values.waybillNumber}`
           : "Выписать новый путевой лист";
 
+  const handleDialogCloseRequest = (
+    event: object,
+    reason: "backdropClick" | "escapeKeyDown",
+  ) => {
+    if (shouldIgnoreDialogEscapeClose(event, reason)) return;
+    void handleCloseWithAutosave();
+  };
+
   return (
     <Dialog
       open={open}
-      onClose={() => void handleCloseWithAutosave()}
+      onClose={handleDialogCloseRequest}
       fullWidth
       maxWidth="lg"
     >

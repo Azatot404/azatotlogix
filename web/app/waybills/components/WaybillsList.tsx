@@ -58,6 +58,7 @@ import {
   STATUS_CONFIG,
   formatDate,
   formatDateTime,
+  formatRoutePointLabel,
   getWaybillTrailers,
   parseAsMskDate,
 } from "./waybillUtils";
@@ -582,8 +583,8 @@ export function WaybillsList({
                             color="text.secondary"
                             sx={{ display: "block" }}
                           >
-                            Маршрут: {wb.route?.from?.clientName || "—"} →{" "}
-                            {wb.route?.to?.clientName || "—"}
+                            Маршрут: {formatRoutePointLabel(wb.route?.from)} →{" "}
+                            {formatRoutePointLabel(wb.route?.to)}
                           </Typography>
                           {wb.cargoDescription && (
                             <Typography
@@ -839,8 +840,8 @@ export function WaybillsList({
                             variant="caption"
                             sx={{ display: "block" }}
                           >
-                            {wb.route?.from?.clientName || "—"} →{" "}
-                            {wb.route?.to?.clientName || "—"}
+                            {formatRoutePointLabel(wb.route?.from)} →{" "}
+                            {formatRoutePointLabel(wb.route?.to)}
                           </Typography>
                           {wb.cargoDescription && (
                             <Typography

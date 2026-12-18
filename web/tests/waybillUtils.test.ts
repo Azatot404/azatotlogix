@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   formatDate,
   formatDateTime,
+  formatRoutePointLabel,
   parseAsMskDate,
   resolveReferenceDateForPreviousTelemetry,
   toDateTimeLocalInput,
@@ -113,4 +114,30 @@ test("validateRequiredTanks requires all vehicle tanks to be filled (0 allowed)"
     validateRequiredTanks(tanks, { t1: "150", t2: "0" }, "при выезде"),
     null,
   );
+});
+
+test("formatRoutePointLabel resolves displayText, clientName, locationText, address, and fallback", () => {
+  assert.equal(
+    formatRoutePointLabel({
+      clientName: "ООО Ромашка",
+      displayText: "ООО Ромашка (Москва)",
+      locationText: "Склад 1",
+    }),
+    "ООО Ромашка (Москва)",
+  );
+  assert.equal(
+    formatRoutePointLabel({ clientName: "ООО Ромашка", locationText: "Склад 1" }),
+    "ООО Ромашка",
+  );
+  assert.equal(
+    formatRoutePointLabel({ clientName: null, locationText: "  г. Казань, ул. Ленина 10  " }),
+    "г. Казань, ул. Ленина 10",
+  );
+  assert.equal(
+    formatRoutePointLabel({ address: "ул. Мира, д. 5" }),
+    "ул. Мира, д. 5",
+  );
+  assert.equal(formatRoutePointLabel({ displayText: "   " }), "—");
+  assert.equal(formatRoutePointLabel(null), "—");
+  assert.equal(formatRoutePointLabel(undefined), "—");
 });

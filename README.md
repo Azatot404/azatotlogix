@@ -62,17 +62,15 @@ azatotlogix/
    ```bash
    cp .env.example .env
    ```
-2. Запустите все сервисы одной командой:
+2. Запустите все сервисы одной командой (миграции БД и сидинг администратора применяются автоматически при старте `api`):
    ```bash
    docker compose up --build
    ```
-3. Примените миграции базы данных (при первом запуске):
-   ```bash
-   docker compose exec api npm run migrate
-   ```
-4. Откройте в браузере:
+3. Откройте в браузере:
    - **Web UI:** http://localhost:3000
    - **API Healthcheck:** http://localhost:5001/api/health
+
+> При необходимости миграции можно запустить вручную командой `docker compose exec api npm run migrate`.
 
 ---
 

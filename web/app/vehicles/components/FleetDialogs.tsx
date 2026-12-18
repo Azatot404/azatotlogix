@@ -811,6 +811,7 @@ export function VehicleDialog({
                             fullWidth
                             required
                             slotProps={{
+                              inputLabel: { shrink: true },
                               htmlInput: { step: "0.1", min: "0" },
                               input: {
                                 endAdornment: (
@@ -837,6 +838,7 @@ export function VehicleDialog({
                             size="small"
                             fullWidth
                             slotProps={{
+                              inputLabel: { shrink: true },
                               htmlInput: { step: "0.01", min: "0" },
                               input: {
                                 endAdornment: (

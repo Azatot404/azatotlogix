@@ -1,4 +1,9 @@
-import { WaybillStatus, Waybill, WaybillTrailer } from "../waybillsApi";
+import {
+  WaybillStatus,
+  Waybill,
+  WaybillTrailer,
+  WaybillRoutePoint,
+} from "../waybillsApi";
 
 export const MSK_TIME_ZONE = "Europe/Moscow";
 
@@ -258,6 +263,40 @@ export function getWaybillTrailers(wb?: Waybill | null): WaybillTrailer[] {
     return wb.trailers;
   }
   return wb.trailer ? [wb.trailer] : [];
+}
+
+export function formatRoutePointLabel(point?: WaybillRoutePoint | null): string {
+  return (
+    point?.displayText?.trim() ||
+    point?.clientName?.trim() ||
+    point?.locationText?.trim() ||
+    point?.address?.trim() ||
+    "—"
+  );
+}
+
+export function shouldIgnoreDialogEscapeClose(
+  event: object,
+  reason: "backdropClick" | "escapeKeyDown",
+): boolean {
+  if (reason !== "escapeKeyDown") return false;
+  const target = (event as { target?: unknown })?.target;
+  if (
+    typeof HTMLElement !== "undefined" &&
+    target instanceof HTMLElement &&
+    target.closest('[role="combobox"][aria-expanded="true"]')
+  ) {
+    return true;
+  }
+  if (
+    typeof document !== "undefined" &&
+    document.querySelector(
+      '[role="combobox"][aria-expanded="true"], .MuiAutocomplete-popper',
+    )
+  ) {
+    return true;
+  }
+  return false;
 }
 
 export function validateRequiredTanks(

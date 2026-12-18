@@ -82,6 +82,23 @@ export function createAppTheme(mode: ThemeMode): Theme {
           },
         },
       },
+      MuiTooltip: {
+        styleOverrides: {
+          tooltip: ({ theme }) => ({
+            backgroundColor:
+              theme.palette.mode === "dark" ? "#334155" : "rgba(15, 23, 42, 0.92)",
+            color: "#f8fafc",
+            border:
+              theme.palette.mode === "dark"
+                ? "1px solid rgba(148, 163, 184, 0.28)"
+                : "none",
+          }),
+          arrow: ({ theme }) => ({
+            color:
+              theme.palette.mode === "dark" ? "#334155" : "rgba(15, 23, 42, 0.92)",
+          }),
+        },
+      },
     },
   });
 }

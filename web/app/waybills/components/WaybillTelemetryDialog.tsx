@@ -43,6 +43,7 @@ import {
   toInputDate,
   toDateTimeLocalInput,
   getNowDateTimeLocal,
+  shouldIgnoreDialogEscapeClose,
   validateRequiredTanks,
 } from "./waybillUtils";
 import { MskDateTimeField } from "./MskDateTimeField";
@@ -1091,10 +1092,18 @@ export function WaybillTelemetryDialog({
     waybill?.telemetry?.startOdometer,
   );
 
+  const handleDialogCloseRequest = (
+    event: object,
+    reason: "backdropClick" | "escapeKeyDown",
+  ) => {
+    if (shouldIgnoreDialogEscapeClose(event, reason)) return;
+    void handleDialogClose();
+  };
+
   return (
     <Dialog
       open={Boolean(waybill)}
-      onClose={() => void handleDialogClose()}
+      onClose={handleDialogCloseRequest}
       fullWidth
       maxWidth="lg"
     >

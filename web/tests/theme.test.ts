@@ -20,4 +20,6 @@ test("createAppTheme builds contrasting light and dark MUI palettes", () => {
   assert.equal(dark.palette.background.paper, "#1e293b");
   assert.equal(dark.palette.grey[50], "#1e293b");
   assert.equal(dark.palette.grey[100], "#263348");
+  assert.ok(dark.components?.MuiTooltip?.styleOverrides?.tooltip);
+  assert.ok(light.components?.MuiTooltip?.styleOverrides?.tooltip);
 });

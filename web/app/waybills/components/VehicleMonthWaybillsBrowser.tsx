@@ -40,6 +40,7 @@ import {
   MSK_TIME_ZONE,
   STATUS_CONFIG,
   formatDate,
+  formatRoutePointLabel,
   getWaybillTrailers,
 } from "./waybillUtils";
 import { CopyableErrorAlert } from "./CopyableErrorAlert";
@@ -443,8 +444,8 @@ export function VehicleMonthWaybillsBrowser({
                               variant="caption"
                               sx={{ display: "block" }}
                             >
-                              {wb.route?.from?.clientName || "—"} →{" "}
-                              {wb.route?.to?.clientName || "—"}
+                              {formatRoutePointLabel(wb.route?.from)} →{" "}
+                              {formatRoutePointLabel(wb.route?.to)}
                             </Typography>
                             {wb.isDangerousCargo && (
                               <Chip
